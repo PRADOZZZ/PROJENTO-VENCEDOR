@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isy.One </title>
+    
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0A0B2E 0%, #1a1b4d 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Animação de entrada - Fade in + Slide up */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .animate-fade {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .animate-dropdown {
+            animation: slideDown 0.4s ease-out;
+        }
+        
+        /* Navbar com gradiente */
+        .navbar {
+            background: linear-gradient(90deg, #FFFFFF 0%, #F5F5F5 100%);
+            box-shadow: 0 4px 20px rgba(10, 11, 46, 0.15);
+        }
+        
+        /* Cards com hover effect */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 184, 0, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card:hover {
+            border-color: #FFB800;
+            background: rgba(255, 184, 0, 0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(255, 184, 0, 0.15);
+        }
+        
+        /* Botões Isy.One */
+        .btn-gold {
+            background-color: #FFB800;
+            color: #0A0B2E;
+            font-weight: 600;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            background-color: #FFC933;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 184, 0, 0.4);
+        }
+        
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+        
+        .btn-gold:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        /* Inputs elegantes */
+        .input-elegant {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-elegant:focus {
+            outline: none;
+            border-color: #FFB800;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.1);
+        }
+        
+        .input-elegant::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Modal overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1b4d 0%, #0A0B2E 100%);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideInUp 0.4s ease-out;
+        }
+        
+        /* Tabela estilizada */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 184, 0, 0.2);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table thead {
+            background: rgba(255, 184, 0, 0.15);
+            border-bottom: 2px solid rgba(255, 184, 0, 0.3);
+        }
+        
+        .table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #FFB800;
+        }
+        
+        .table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        .table tbody tr:hover {
+            background: rgba(255, 184, 0, 0.08);
+        }
+        
+        /* Status badge */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-active {
+            background: #10B981;
+            color: white;
+        }
+        
+        .badge-inactive {
+            background: #EF4444;
+            color: white;
+        }
+        
+        /* Ações da tabela */
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 184, 0, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            border-left: 4px solid #FFB800;
+            animation: slideInUp 0.3s ease-out;
+            z-index: 2000;
+        }
+        
+        .toast.success {
+            border-left-color: #10B981;
+        }
+        
+        .toast.error {
+            border-left-color: #EF4444;
+        }
+    </style>
+</head>
+<body class="animate-fade">
+    <!-- NAVBAR -->
+    <nav class="navbar sticky top-0 z-500 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 animate-in">
+                <div class="text-3xl">👥</div>
+                <div>
+                    <h1 class="text-2xl font-bold text-[#0A0B2E]">Isy.One</h1>
+                    <p class="text-xs text-gray-600">Gerenciamento de Clientes</p>
+                </div>
+            </div>
+            <button class="btn-gold animate-in" onclick="abrirCadastroModal()">
+                ➕ Novo Cliente
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- SEÇÃO 1: CADASTRO E PESQUISA (PRIMEIRO) -->
+        <section class="mb-12 animate-in" style="animation-delay: 0.2s;">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card: Cadastro Rápido -->
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4 text-[#FFB800] flex items-center gap-2">
+                        📝 Cadastro Rápido
+                    </h2>
+                    <p class="text-sm text-gray-300 mb-4">
+                        Adicione um novo cliente em segundos
+                    </p>
+                    <button class="btn-gold w-full" onclick="abrirCadastroModal()">
+                        Cadastrar Novo Cliente
+                    </button>
+                </div>
+                
+                <!-- Card: Busca e Filtros -->
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4 text-[#FFB800] flex items-center gap-2">
+                        🔍 Pesquisar
+                    </h2>
+                    <p class="text-sm text-gray-300 mb-4">
+                        Encontre clientes pelo nome ou código
+                    </p>
+                    <input 
+                        type="text" 
+                        id="inputBusca" 
+                        class="input-elegant w-full" 
+                        placeholder="Digite o nome ou código..."
+                        onkeyup="filtrarClientes()"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: FILTROS -->
+        <section class="mb-8 animate-in" style="animation-delay: 0.3s;">
+            <div class="card p-6">
+                <h2 class="text-lg font-bold mb-4 text-[#FFB800]">⚙️ Filtros</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Categoria</label>
+                        <select id="filtroCategoria" class="input-elegant w-full" onchange="filtrarClientes()">
+                            <option value="">Todas as categorias</option>
+                            <option value="Restaurante">🍽️ Restaurante</option>
+                            <option value="Academia">💪 Academia</option>
+                            <option value="Loja">🛍️ Loja</option>
+                            <option value="Clínica">🏥 Clínica</option>
+                            <option value="Consultório">👨‍⚕️ Consultório</option>
+                            <option value="Hotel">🏨 Hotel</option>
+                            <option value="Escola">🎓 Escola</option>
+                            <option value="Escritório">🏢 Escritório</option>
+                            <option value="Salão">💇 Salão</option>
+                            <option value="Oficina">🔧 Oficina</option>
+                            <option value="Outro">📦 Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Status</label>
+                        <select id="filtroStatus" class="input-elegant w-full" onchange="filtrarClientes()">
+                            <option value="true">✅ Ativos</option>
+                            <option value="false">❌ Inativos</option>
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex items-end">
+                        <button class="btn-gold w-full" onclick="limparFiltros()">
+                            🔄 Limpar Filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: TABELA DE CLIENTES -->
+        <section class="animate-in" style="animation-delay: 0.4s;">
+            <h2 class="text-2xl font-bold mb-6 text-[#FFB800]">📊 Clientes</h2>
+            <div id="tabelaContainer" class="card overflow-hidden">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaClientes">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <div>⏳ Carregando...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: CADASTRO DE CLIENTE -->
+    <div id="modalCadastro" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-[#FFB800]">➕ Novo Cliente</h2>
+                <button onclick="fecharCadastroModal()" class="text-2xl text-gray-400 hover:text-white">✕</button>
+            </div>
+            
+            <form id="formCadastro" onsubmit="cadastrarCliente(event)">
+                <div class="space-y-4">
+                    <!-- Código -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Código *</label>
+                        <input type="text" id="codigo" class="input-elegant w-full" placeholder="Ex: CLI-001" required>
+                    </div>
+                    
+                    <!-- Nome -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Nome *</label>
+                        <input type="text" id="nome" class="input-elegant w-full" placeholder="Nome completo" required>
+                    </div>
+                    
+                    <!-- Categoria -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Categoria *</label>
+                        <select id="categoria" class="input-elegant w-full" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="Restaurante">🍽️ Restaurante</option>
+                            <option value="Academia">💪 Academia</option>
+                            <option value="Loja">🛍️ Loja</option>
+                            <option value="Clínica">🏥 Clínica</option>
+                            <option value="Consultório">👨‍⚕️ Consultório</option>
+                            <option value="Hotel">🏨 Hotel</option>
+                            <option value="Escola">🎓 Escola</option>
+                            <option value="Escritório">🏢 Escritório</option>
+                            <option value="Salão">💇 Salão</option>
+                            <option value="Oficina">🔧 Oficina</option>
+                            <option value="Outro">📦 Outro</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Email *</label>
+                        <input type="email" id="email" class="input-elegant w-full" placeholder="email@exemplo.com" required>
+                    </div>
+                    
+                    <!-- Telefone -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Telefone</label>
+                        <input type="tel" id="telefone" class="input-elegant w-full" placeholder="11999999999">
+                    </div>
+                    
+                    <!-- Endereço -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Endereço</label>
+                        <input type="text" id="endereco" class="input-elegant w-full" placeholder="Rua, número, cidade">
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 mt-8">
+                    <button type="button" class="flex-1 btn-gold" style="background-color: #999;" onclick="fecharCadastroModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 btn-gold">
+                        ✓ Cadastrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
+        let clientesFiltrados = [];
+        let todosClientes = [];
+
+        // ====== FUNÇÕES DE MODAL ======
+        function abrirCadastroModal() {
+            document.getElementById('modalCadastro').classList.add('active');
+            document.getElementById('formCadastro').reset();
+        }
+
+        function fecharCadastroModal() {
+            document.getElementById('modalCadastro').classList.remove('active');
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('modalCadastro')?.addEventListener('click', function(e) {
+            if (e.target === this) fecharCadastroModal();
+        });
+
+        // ====== CARREGAMENTO DE CLIENTES ======
+        async function carregarClientes() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/clientes`);
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    todosClientes = result.data;
+                    clientesFiltrados = [...todosClientes];
+                    renderizarTabela();
+                }
+            } catch (error) {
+                console.error('Erro ao carregar clientes:', error);
+                mostrarToast('❌ Erro ao carregar clientes', 'error');
+            }
+        }
+
+        // ====== RENDERIZAR TABELA ======
+        function renderizarTabela() {
+            const tbody = document.getElementById('tabelaClientes');
+            
+            if (clientesFiltrados.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <div>😕 Nenhum cliente encontrado</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = clientesFiltrados.map(cliente => `
+                <tr>
+                    <td><strong>${cliente.codigo}</strong></td>
+                    <td>${cliente.nome}</td>
+                    <td>${cliente.categoria}</td>
+                    <td>${cliente.email}</td>
+                    <td>${cliente.telefone || '-'}</td>
+                    <td>
+                        <span class="badge ${cliente.ativo ? 'badge-active' : 'badge-inactive'}">
+                            ${cliente.ativo ? '✅ Ativo' : '❌ Inativo'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="action-btn" onclick="mostrarDetalhes('${cliente.id}')" title="Ver detalhes">👁️</button>
+                        <button class="action-btn" onclick="deletarCliente('${cliente.id}', '${cliente.nome}')" title="Deletar">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ====== FILTRAR CLIENTES ======
+        function filtrarClientes() {
+            const busca = document.getElementById('inputBusca').value.toLowerCase();
+            const categoria = document.getElementById('filtroCategoria').value;
+            const ativo = document.getElementById('filtroStatus').value;
+
+            clientesFiltrados = todosClientes.filter(cliente => {
+                let match = true;
+
+                if (busca) {
+                    match = match && (
+                        cliente.nome.toLowerCase().includes(busca) ||
+                        cliente.codigo.toLowerCase().includes(busca)
+                    );
+                }
+
+                if (categoria) {
+                    match = match && cliente.categoria === categoria;
+                }
+
+                if (ativo !== '') {
+                    match = match && cliente.ativo === (ativo === 'true');
+                }
+
+                return match;
+            });
+
+            renderizarTabela();
+        }
+
+        // ====== LIMPAR FILTROS ======
+        function limparFiltros() {
+            document.getElementById('inputBusca').value = '';
+            document.getElementById('filtroCategoria').value = '';
+            document.getElementById('filtroStatus').value = 'true';
+            clientesFiltrados = [...todosClientes];
+            renderizarTabela();
+        }
+
+        // ====== CADASTRAR CLIENTE ======
+        async function cadastrarCliente(event) {
+            event.preventDefault();
+
+            const formData = {
+                codigo: document.getElementById('codigo').value,
+                nome: document.getElementById('nome').value,
+                categoria: document.getElementById('categoria').value,
+                email: document.getElementById('email').value,
+                telefone: document.getElementById('telefone').value || '',
+                endereco: document.getElementById('endereco').value || ''
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/clientes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    mostrarToast(`✅ Cliente "${formData.nome}" cadastrado com sucesso!`, 'success');
+                    fecharCadastroModal();
+                    await carregarClientes();
+                } else {
+                    mostrarToast(`❌ Erro: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                mostrarToast('❌ Erro ao cadastrar cliente', 'error');
+            }
+        }
+
+        // ====== MOSTRAR DETALHES ======
+        function mostrarDetalhes(clienteId) {
+            const cliente = todosClientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+
+            alert(`
+📋 DETALHES DO CLIENTE
+
+Código: ${cliente.codigo}
+Nome: ${cliente.nome}
+Categoria: ${cliente.categoria}
+Email: ${cliente.email}
+Telefone: ${cliente.telefone || 'N/A'}
+Endereço: ${cliente.endereco || 'N/A'}
+Status: ${cliente.ativo ? '✅ Ativo' : '❌ Inativo'}
+Cadastrado em: ${new Date(cliente.data_cadastro).toLocaleDateString('pt-BR')}
+            `);
+        }
+
+        // ====== DELETAR CLIENTE ======
+        async function deletarCliente(clienteId, nome) {
+            if (!confirm(`Deseja deletar o cliente "${nome}"?`)) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/clientes/${clienteId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    mostrarToast(`✅ Cliente "${nome}" removido!`, 'success');
+                    await carregarClientes();
+                } else {
+                    mostrarToast(`❌ Erro ao deletar`, 'error');
+                }
+            } catch (error) {
+                mostrarToast('❌ Erro ao deletar cliente', 'error');
+            }
+        }
+
+        // ====== TOAST NOTIFICATION ======
+        function mostrarToast(mensagem, tipo = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${tipo}`;
+            toast.textContent = mensagem;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideInUp 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ====== INICIALIZAÇÃO ======
+        window.addEventListener('load', () => {
+            carregarClientes();
+            // Recarregar a cada 10 segundos
+            setInterval(carregarClientes, 10000);
+        });
+    </script>
+</body>
+</html>
